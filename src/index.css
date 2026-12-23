@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* Colores y tipografías de la app (los mismos del prototipo). Todo el diseño sale de estas variables.
+   --accent cambia solo según el disco (rango) del alumno: ver applyRankTheme() en src/lib/ranks.js */
+:root {
+  --bg: #e9ecef;
+  --surface: #ffffff;
+  --ink: #14181d;
+  --muted: #59636e;
+  --line: #d3d8dd;
+  --line-strong: #a3acb5;
+  --danger: #b3261e;
+  --ok: #1e7a43;
+  --rank-l: #4a5560;
+  --rank-d: #c9d0d6;
+  --on-l: #ffffff;
+  --on-d: #10151a;
+  --accent: var(--rank-l);
+  --on-accent: var(--on-l);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1317;
+    --surface: #171c21;
+    --ink: #eceff2;
+    --muted: #98a2ad;
+    --line: #262d34;
+    --line-strong: #46505a;
+    --danger: #f2736b;
+    --ok: #4cc27f;
+    --accent: var(--rank-d);
+    --on-accent: var(--on-d);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* Animaciones de festejo (se desactivan con "reducir movimiento") */
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  to { transform: scale(1); }
+}
+@keyframes ring {
+  from { transform: scale(0.6); opacity: 0.8; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+@keyframes fall {
+  from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  to { transform: translateY(105vh) rotate(540deg); opacity: 0.9; }
+}
+@keyframes fade-up {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.anim-pop { animation: pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.anim-ring { animation: ring 1.2s ease-out 0.15s both; }
+.anim-up { animation: fade-up 0.35s ease-out both; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 15px; animation: fall 2.2s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-ring, .anim-up, .confetti i { animation: none; }
+  .confetti { display: none; }
+}

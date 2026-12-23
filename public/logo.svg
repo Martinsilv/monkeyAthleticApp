@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Logo de ejemplo: reemplazá este archivo por el logo de Monkey Athletic (mismo nombre, o cambiá LOGO_SRC en src/config/app.js) -->
+  <rect width="128" height="128" rx="28" fill="#171C21"/>
+  <circle cx="26" cy="62" r="16" fill="#F2C21B"/>
+  <circle cx="102" cy="62" r="16" fill="#F2C21B"/>
+  <circle cx="64" cy="62" r="38" fill="#F2C21B"/>
+  <ellipse cx="64" cy="78" rx="24" ry="18" fill="#171C21" opacity=".14"/>
+  <circle cx="50" cy="56" r="5" fill="#171C21"/>
+  <circle cx="78" cy="56" r="5" fill="#171C21"/>
+  <path d="M50 82q14 12 28 0" fill="none" stroke="#171C21" stroke-width="5" stroke-linecap="round"/>
+</svg>

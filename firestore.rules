@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// ⚠️ IMPORTANTE: si ya tenés reglas de Firestore para tu sistema del gym, NO reemplaces el archivo.
+//    Copiá solo los bloques "match" de abajo dentro de tus reglas actuales.
+//    Las colecciones del sistema del gym (socios, asistencias, etc.) no aparecen acá: no las tocan los alumnos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().role == 'admin';
+    }
+
+    // Perfil privado del alumno y todo lo que cuelga de él (series, marcas, retos, amigos).
+    // Un alumno no puede darse permiso de profe: el campo "role" solo lo cambia un profe.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && request.resource.data.role == 'student';
+      allow update: if (isOwner(uid) && request.resource.data.role == resource.data.role) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /{subcollection}/{document=**} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    // Perfil público (lo ven los amigos): nombre, nivel, medallas y racha. Sin datos personales.
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) || isAdmin();
+    }
+
+    // Biblioteca de ejercicios, retos semanales y reglas del programa: leen todos, edita el profe.
+    match /exercises/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /challenges/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /config/{document} { allow read: if signedIn(); allow write: if isAdmin(); }
+
+    // Cola de mails (solo la escribe el servidor).
+    match /mail/{id} { allow read, write: if false; }
+  }
+}
